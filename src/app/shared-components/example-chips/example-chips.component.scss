@@ -1,0 +1,36 @@
+mat-chip-set {
+  ::ng-deep .mdc-evolution-chip-set__chips {
+    align-items: center;
+  }
+}
+
+mat-chip {
+  ::ng-deep .mdc-evolution-chip__action {
+    cursor: pointer;
+  }
+}
+
+label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  margin-left: 8px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.edit-button {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}

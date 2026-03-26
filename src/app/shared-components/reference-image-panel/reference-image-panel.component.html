@@ -1,0 +1,19 @@
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>Reference Image</mat-panel-title>
+    <mat-slide-toggle
+      [checked]="enabled()"
+      (change)="onToggleChange($event.checked)"
+      (click)="$event.stopPropagation()"
+    ></mat-slide-toggle>
+  </mat-expansion-panel-header>
+  <button type="button" matButton="tonal" (click)="onUpload()">
+    <mat-icon>upload</mat-icon>
+    Upload Image
+  </button>
+  <app-media-grid
+    userMediaType="REFERENCE"
+    [initialSelection]="selectedMedia()"
+    (selectionChange)="onMediaSelectionChange($event)"
+  />
+</mat-expansion-panel>

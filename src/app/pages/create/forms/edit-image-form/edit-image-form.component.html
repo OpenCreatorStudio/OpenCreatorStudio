@@ -1,0 +1,88 @@
+<mat-card class="form-card" appearance="outlined">
+  <mat-card-header class="content-header">
+    <mat-card-title>Edit Image</mat-card-title>
+    <button mat-icon-button (click)="onFormClose()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <form class="prompt-form">
+      <app-model-provider-select
+        [value]="editImageModel().model"
+        (modelSelected)="onModelSelected($event)"
+      ></app-model-provider-select>
+
+      <app-system-prompt-select
+        [instruction]="selectedInstruction()"
+        (instructionSelected)="onInstructionSelected($event)"
+        [types]="['IMAGE_EDIT']"
+      ></app-system-prompt-select>
+
+      <app-example-chips
+        [types]="['IMAGE_EDIT']"
+        (exampleSelected)="onExampleSelected($event)"
+      ></app-example-chips>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prompt</mat-label>
+        <textarea
+          [formField]="editForm.prompt"
+          matInput
+          placeholder="Describe the edit..."
+          [rows]="6"
+        ></textarea>
+      </mat-form-field>
+
+      <app-character-panel
+        [setting]="characterSetting()"
+        (characterSettingChange)="onCharacterSettingChange($event)"
+      ></app-character-panel>
+
+      <app-reference-image-panel
+        [setting]="referenceImageSetting()"
+        (referenceImageSettingChange)="onReferenceImageSettingChange($event)"
+      ></app-reference-image-panel>
+
+      <app-output-settings-panel
+        [provider]="selectedProvider()?.provider"
+        [model]="selectedModelOption()"
+        [settings]="outputSettings()"
+        (settingsChange)="onOutputSettingsChange($event)"
+      ></app-output-settings-panel>
+
+      @if (isCurrentImageDifferentFromOriginal()) {
+        <mat-button-toggle-group
+          [value]="editOriginalImage()"
+          (valueChange)="onEditTargetChanged($event)"
+          name="editTarget"
+          aria-label="Edit target image"
+          class="edit-target-toggle"
+        >
+          <mat-button-toggle [value]="true">Edit original image</mat-button-toggle>
+          <mat-button-toggle [value]="false">Edit current image</mat-button-toggle>
+        </mat-button-toggle-group>
+      }
+
+      @if (imageToEditUrl(); as url) {
+        <div class="edit-source-preview">
+          <p class="edit-source-label">Image to edit:</p>
+          <img
+            [src]="url"
+            alt="Image to edit"
+            [class.image-preview-expanded]="isImageExpanded()"
+            class="image-preview"
+            (click)="toggleImageSize()"
+          />
+        </div>
+      }
+
+      <app-generate-form-actions
+        [loading]="loading()"
+        [imageCount]="totalImageCount()"
+        [providerName]="selectedProviderName()"
+        [cost]="result()?.cost"
+        (generate)="onGenerateClicked()"
+      ></app-generate-form-actions>
+    </form>
+  </mat-card-content>
+</mat-card>

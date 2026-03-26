@@ -1,0 +1,34 @@
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>Character</mat-panel-title>
+    <mat-slide-toggle
+      [checked]="enabled()"
+      (change)="onToggleChange($event.checked)"
+      (click)="$event.stopPropagation()"
+    ></mat-slide-toggle>
+  </mat-expansion-panel-header>
+  <button type="button" matButton="tonal" [matMenuTriggerFor]="characterMenu">
+    <mat-icon>add</mat-icon>
+    Create Character
+  </button>
+  <mat-menu #characterMenu="matMenu">
+    <a mat-menu-item routerLink="/create/character/face">
+      <mat-icon>face</mat-icon>
+      <span>Create Face</span>
+    </a>
+    <a mat-menu-item routerLink="/create/character/sheet">
+      <mat-icon>description</mat-icon>
+      <span>Create Character Sheet</span>
+    </a>
+    <button mat-menu-item (click)="onUpload()">
+      <mat-icon>upload</mat-icon>
+      <span>Upload</span>
+    </button>
+  </mat-menu>
+  <app-media-grid
+    [promptTypes]="['CHARACTER_SHEET', 'FACE_CREATE']"
+    userMediaType="CHARACTER"
+    [initialSelection]="selectedMedia()"
+    (selectionChange)="onSelectionChange($event)"
+  />
+</mat-expansion-panel>

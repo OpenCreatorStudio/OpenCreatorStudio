@@ -1,0 +1,26 @@
+@if (imageCount() > 0) {
+  <p class="image-count">
+    {{ imageCount() }} {{ imageCount() === 1 ? 'image' : 'images' }} selected
+  </p>
+}
+<button
+  [disabled]="loading()"
+  matButton="filled"
+  type="button"
+  (click)="generate.emit()"
+  style="margin-top: 8px"
+>
+  @if (loading()) {
+    <mat-spinner diameter="20"></mat-spinner>
+  } @else {
+    Generate
+  }
+</button>
+@if (elapsedSeconds() !== null) {
+  <p class="generation-status">
+    {{ providerName() }} - {{ elapsedSeconds() | number: '1.1-1' }}s
+    @if (cost(); as c) {
+      - ${{ c }}
+    }
+  </p>
+}

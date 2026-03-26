@@ -1,0 +1,170 @@
+<div class="create-layout">
+  <section class="create-form">
+    @switch (selectedPromptType()) {
+      @case ('IMAGE_CREATE') {
+        <app-generate-image-form (promptSaved)="onImageSaved($event)"></app-generate-image-form>
+      }
+      @case ('IMAGE_EDIT') {
+        <app-edit-image-form
+          [promptId]="editPromptId()"
+          (promptSaved)="onEditImageSaved($event)"
+          (formClosed)="onResetToDefaultForm()"
+        ></app-edit-image-form>
+      }
+      @case ('CHARACTER_SHEET') {
+        <app-generate-charactersheet-form
+          (promptSaved)="onImageSaved($event)"
+          (formClosed)="onResetToDefaultForm()"
+        ></app-generate-charactersheet-form>
+      }
+      @case ('FACE_CREATE') {
+        <app-generate-face-form
+          (promptSaved)="onImageSaved($event)"
+          (formClosed)="onResetToDefaultForm()"
+        ></app-generate-face-form>
+      }
+      @case ('VIDEO_CREATE') {
+        <app-generate-video-form
+          [promptId]="editPromptId()"
+          (promptSaved)="onImageSaved($event)"
+        ></app-generate-video-form>
+      }
+    }
+  </section>
+
+  <section class="create-output">
+    @if (selectedItem(); as selected) {
+      <div class="output-actions">
+        <div class="output-actions-start">
+          <button matButton (click)="loadPrompt(selected)">
+            <mat-icon>add_photo_alternate</mat-icon>
+            Load
+          </button>
+          <button
+            matButton
+            [matMenuTriggerFor]="editMenu"
+            [disabled]="selected.record.media[0]?.mediaType === 'VIDEO'"
+          >
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+          <mat-menu #editMenu="matMenu">
+            <button mat-menu-item (click)="editItem(selected)">
+              <mat-icon>edit</mat-icon>
+              Edit Image
+            </button>
+            <button mat-menu-item (click)="createVideoFromItem(selected)">
+              <mat-icon>videocam</mat-icon>
+              Create Video
+            </button>
+          </mat-menu>
+          <button matButton (click)="downloadItem(selected)">
+            <mat-icon>download</mat-icon>
+            Download
+          </button>
+          <button matButton (click)="deleteItem(selected)">
+            <mat-icon>delete</mat-icon>
+            Delete
+          </button>
+        </div>
+        <!--        <div class="output-actions-end">-->
+        <!--          <button matIconButton aria-label="Delete image" (click)="deleteItem(selected)">-->
+        <!--            <mat-icon>delete</mat-icon>-->
+        <!--          </button>-->
+        <!--        </div>-->
+      </div>
+      @if (selected.record.media[0]?.mediaType === 'VIDEO') {
+        <video
+          [src]="selected.blobUrl"
+          controls
+          loop
+          class="output-image"
+          [attr.aria-label]="selected.record.request.prompt"
+        ></video>
+      } @else {
+        <img [src]="selected.blobUrl" [alt]="selected.record.request.prompt" class="output-image" />
+      }
+    } @else {
+      <mat-card class="welcome-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Welcome to OpenCreatorStudio</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>
+            Your private AI media studio. Generate and edit images &amp; videos using models from
+            Google Gemini, OpenAI, Grok, and more.
+          </p>
+
+          <div class="welcome-features">
+            <div class="welcome-feature">
+              <mat-icon>lock</mat-icon>
+              <div>
+                <h3>Privacy First</h3>
+                <p>
+                  All your data &mdash; prompts, settings, and generated media &mdash; is stored
+                  entirely on your device.
+                </p>
+              </div>
+            </div>
+
+            <div class="welcome-feature">
+              <mat-icon>vpn_key</mat-icon>
+              <div>
+                <h3>Your API Keys</h3>
+                <p>
+                  You connect directly to AI providers with your own API keys. We never see or store
+                  your credentials.
+                </p>
+              </div>
+            </div>
+
+            <div class="welcome-feature">
+              <mat-icon>cloud_off</mat-icon>
+              <div>
+                <h3>No Backend</h3>
+                <p>
+                  This app runs entirely in your browser. There is no server, no account, and no
+                  tracking.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-actions">
+            <button matButton="tonal" routerLink="/create">Create Image</button>
+            <button matButton="tonal" routerLink="/create/video">Create Video</button>
+          </div>
+
+          <footer class="welcome-footer">
+            <span>Open source &mdash; contribute, report issues, or give feedback on</span>
+            <a
+              href="https://github.com/OpenCreatorStudio/OpenCreatorStudio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                class="github-icon github-icon-light"
+                ngSrc="assets/GitHub_Invertocat_Black.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+              <img
+                class="github-icon github-icon-dark"
+                ngSrc="assets/GitHub_Invertocat_White.svg"
+                alt=""
+                width="20"
+                height="20"
+              />
+              GitHub
+            </a>
+          </footer>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+
+  <section class="create-gallery">
+    <app-gallery-history [items]="galleryItems()" (itemSelected)="selectItem($event)" />
+  </section>
+</div>

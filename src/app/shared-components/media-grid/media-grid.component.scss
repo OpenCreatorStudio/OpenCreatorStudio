@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  margin-top: 16px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.media-grid-item {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+
+  &.selected {
+    border-color: var(--mat-sys-primary);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.empty-message {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 14px;
+  margin: 8px 0 0;
+}

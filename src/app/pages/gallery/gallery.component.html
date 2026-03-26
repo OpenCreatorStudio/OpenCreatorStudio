@@ -1,0 +1,103 @@
+@if (!hasAnyItems()) {
+  <p class="status-message">No images yet. Create some images first!</p>
+} @else {
+  <div class="gallery-toolbar">
+    <button
+      mat-button
+      [matMenuTriggerFor]="filterMenu"
+      [matBadge]="activeFilterCount()"
+      [matBadgeHidden]="activeFilterCount() === 0"
+    >
+      <mat-icon>filter_list</mat-icon>
+      Filter
+    </button>
+
+    <mat-button-toggle-group
+      hideSingleSelectionIndicator
+      [value]="activeSource()"
+      (change)="setSource($event.value)"
+      aria-label="Media source"
+    >
+      <mat-button-toggle value="generated">Generated</mat-button-toggle>
+      <mat-button-toggle value="uploaded">Uploaded</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <mat-menu #filterMenu="matMenu" class="filter-menu">
+      <div class="filter-menu-header" (click)="$event.stopPropagation()">
+        <span>Filter by type</span>
+        <button mat-button (click)="selectAllFilters()">Select All</button>
+        <button mat-button (click)="clearAllFilters()">Clear All</button>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="filter-menu-content" (click)="$event.stopPropagation()">
+        @for (option of filterOptions(); track option.value) {
+          <mat-checkbox
+            [checked]="isFilterSelected(option.value)"
+            (change)="toggleFilter(option.value)"
+          >
+            {{ option.label }}
+          </mat-checkbox>
+        }
+      </div>
+    </mat-menu>
+  </div>
+
+  @if (displayedItems().length === 0) {
+    <p class="status-message">
+      @if (activeSource() === 'uploaded') {
+        No uploaded media yet.
+      } @else {
+        No items match the selected filters.
+      }
+    </p>
+  }
+
+  <div class="gallery-grid">
+    @for (item of displayedItems(); track item.id) {
+      <div class="gallery-item">
+        @if (item.mediaType === 'VIDEO') {
+          <video
+            [src]="item.url"
+            controls
+            preload="metadata"
+            [attr.aria-label]="'Generated video ' + item.id"
+          ></video>
+        } @else {
+          <img [src]="item.url" [alt]="'Generated image ' + item.id" />
+        }
+        <div class="gallery-item-actions">
+          @if (isGeneratedItem(item)) {
+            <a
+              mat-icon-button
+              aria-label="Load into editor"
+              [routerLink]="'/create'"
+              [queryParams]="{ promptId: item.promptId }"
+            >
+              <mat-icon>add_photo_alternate</mat-icon>
+            </a>
+            <a
+              mat-icon-button
+              [disabled]="item.mediaType === 'VIDEO'"
+              aria-label="Edit image"
+              [routerLink]="'/create/edit/' + item.promptId"
+            >
+              <mat-icon>edit</mat-icon>
+            </a>
+          }
+          <button mat-icon-button aria-label="download image" (click)="downloadItem(item)">
+            <mat-icon>download</mat-icon>
+          </button>
+          <button mat-icon-button [matMenuTriggerFor]="itemMenu" aria-label="More actions">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #itemMenu="matMenu">
+            <button mat-menu-item (click)="deleteItem(item)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </div>
+      </div>
+    }
+  </div>
+}

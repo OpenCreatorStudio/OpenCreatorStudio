@@ -1,0 +1,21 @@
+@for (item of visibleItems(); track item.record.id) {
+  <div class="gallery-item" (click)="itemSelected.emit(item)">
+    @if (item.record.media[0]?.mediaType === 'VIDEO') {
+      <video
+        [src]="item.blobUrl"
+        class="gallery-image"
+        muted
+        preload="metadata"
+        [attr.aria-label]="item.record.request.prompt"
+      ></video>
+    } @else {
+      <img [src]="item.blobUrl" [alt]="item.record.request.prompt" class="gallery-image" />
+    }
+  </div>
+} @empty {
+  <p class="empty-message">No images</p>
+}
+
+@if (hasMore()) {
+  <button mat-button class="load-more-button" (click)="loadMore()">Load more</button>
+}

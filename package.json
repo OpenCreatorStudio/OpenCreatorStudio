@@ -1,0 +1,46 @@
+{
+  "name": "open-creator-studio",
+  "version": "0.1.0",
+  "description": "A private, browser-based AI media studio. Generate and edit images and videos using your own API keys.",
+  "author": "OpenCreatorStudio",
+  "license": "MIT",
+  "homepage": "https://github.com/OpenCreatorStudio/OpenCreatorStudio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenCreatorStudio/OpenCreatorStudio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OpenCreatorStudio/OpenCreatorStudio/issues"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "prettier": "npx prettier . --write"
+  },
+  "packageManager": "npm@11.8.0",
+  "dependencies": {
+    "@angular/cdk": "^21.2.3",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/material": "^21.2.3",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "idb": "^8.0.3",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.3",
+    "@angular/cli": "^21.2.3",
+    "@angular/compiler-cli": "^21.2.0",
+    "jsdom": "^28.0.0",
+    "prettier": "3.8.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

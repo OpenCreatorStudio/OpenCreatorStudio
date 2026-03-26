@@ -1,0 +1,23 @@
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>Output Settings</mat-panel-title>
+  </mat-expansion-panel-header>
+  <mat-form-field appearance="outline">
+    <mat-label>Aspect Ratio</mat-label>
+    <mat-select [value]="selectedAspectRatio()" (valueChange)="onAspectRatioChange($event)">
+      @for (option of aspectRatioOptions(); track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if (resolutionOptions().length > 0) {
+    <mat-form-field appearance="outline">
+      <mat-label>Resolution</mat-label>
+      <mat-select [value]="selectedResolution()" (valueChange)="onResolutionChange($event)">
+        @for (option of resolutionOptions(); track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+</mat-expansion-panel>

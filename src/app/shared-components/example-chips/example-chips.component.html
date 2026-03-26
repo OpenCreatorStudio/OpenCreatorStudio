@@ -1,0 +1,21 @@
+@if (examples().length > 0) {
+  <div style="margin-bottom: 24px">
+    <label>{{ label() }}</label>
+    <mat-chip-set>
+      @for (example of examples(); track example.title) {
+        <mat-chip class="mini-chip" (click)="onChipClick(example)">
+          {{ example.title }}
+        </mat-chip>
+      }
+      <button
+        class="edit-button"
+        mat-icon-button
+        aria-label="Edit Examples"
+        type="button"
+        (click)="openExampleSettings()"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+    </mat-chip-set>
+  </div>
+}

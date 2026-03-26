@@ -1,0 +1,151 @@
+@use 'variables' as *;
+
+.create-layout {
+  display: grid;
+  grid-template-columns: 2fr 3fr 1fr;
+  gap: $spacing-md;
+  height: 100%;
+
+  section {
+    overflow-x: hidden;
+    min-width: 0;
+  }
+
+  .create-gallery {
+    height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+}
+
+.output-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.output-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.output-actions-start,
+.output-actions-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  button {
+    color: var(--mat-sys-on-surface);
+
+    mat-icon {
+      color: var(--mat-sys-primary);
+    }
+
+    @media screen and (min-width: 768px) {
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}
+
+.welcome-features {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.welcome-feature {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface-container-low);
+
+  > mat-icon {
+    flex-shrink: 0;
+    color: var(--mat-sys-primary);
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+  }
+
+  h3 {
+    margin: 0 0 $spacing-xs;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.welcome-actions {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+}
+
+.welcome-footer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  font-size: 14px;
+  color: var(--mat-sys-on-surface-variant);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: var(--mat-sys-primary);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.github-icon-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .github-icon-light {
+    display: none;
+  }
+
+  .github-icon-dark {
+    display: inline;
+  }
+}
+
+@media (max-width: $small-screen-width) {
+  .create-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+
+    .create-gallery {
+      height: auto;
+      max-height: 200px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+}

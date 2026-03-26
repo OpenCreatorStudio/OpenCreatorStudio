@@ -1,0 +1,78 @@
+.form-card {
+  .content-header {
+    justify-content: space-between;
+    align-items: center; /* This ensures both title and button are vertically centered */
+  }
+
+  .form-label {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.144px;
+    font-weight: 400;
+  }
+
+  mat-expansion-panel {
+    margin-bottom: 16px;
+
+    mat-expansion-panel-header {
+      mat-slide-toggle {
+        margin-right: 8px;
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+
+    *:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.prompt-form {
+  display: flex;
+  flex-direction: column;
+
+  mat-form-field {
+    margin-bottom: 16px;
+    width: 100%;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:first-child {
+      margin-top: 16px;
+    }
+  }
+
+  .form-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    mat-spinner {
+      margin-left: -4px;
+    }
+  }
+
+  .slider {
+    margin-right: 16px;
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    mat-slider {
+      width: 100%;
+    }
+  }
+
+  .view-result-btn {
+    display: none;
+  }
+}

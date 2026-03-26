@@ -1,0 +1,37 @@
+@use 'variables' as *;
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.gallery-item {
+  align-self: start;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 14px;
+  img,
+  video {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+}
+
+.gallery-item-actions {
+  padding: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.status-message {
+  color: var(--mat-sys-on-surface-variant);
+}

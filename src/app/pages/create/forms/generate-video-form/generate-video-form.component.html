@@ -1,0 +1,55 @@
+<mat-card class="form-card" appearance="outlined">
+  <mat-card-content>
+    <form class="prompt-form">
+      <app-video-model-provider-select
+        [value]="formModel().model"
+        (modelSelected)="onModelSelected($event)"
+      ></app-video-model-provider-select>
+
+      <app-example-chips
+        [types]="['VIDEO_CREATE']"
+        (exampleSelected)="onExampleSelected($event)"
+      ></app-example-chips>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prompt</mat-label>
+        <textarea
+          [formField]="generateForm.prompt"
+          matInput
+          placeholder="A cinematic shot of ..."
+          [rows]="6"
+        ></textarea>
+      </mat-form-field>
+
+      <app-character-panel
+        [setting]="characterSetting()"
+        (characterSettingChange)="onCharacterSettingChange($event)"
+      ></app-character-panel>
+
+      <app-reference-image-panel
+        [setting]="referenceImageSetting()"
+        (referenceImageSettingChange)="onReferenceImageSettingChange($event)"
+      ></app-reference-image-panel>
+
+      @if (sourceImageUrl(); as url) {
+        <div class="source-image-preview">
+          <p class="source-image-label">Input Image:</p>
+          <img
+            [src]="url"
+            alt="Input image"
+            [class.image-preview-expanded]="isImageExpanded()"
+            class="image-preview"
+            (click)="toggleImageSize()"
+          />
+        </div>
+      }
+
+      <app-generate-form-actions
+        [loading]="loading()"
+        [imageCount]="totalImageCount()"
+        [providerName]="selectedProviderName()"
+        (generate)="onGenerateClicked()"
+      ></app-generate-form-actions>
+    </form>
+  </mat-card-content>
+</mat-card>

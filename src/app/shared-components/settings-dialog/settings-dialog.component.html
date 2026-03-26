@@ -1,0 +1,253 @@
+<h2 mat-dialog-title>Settings</h2>
+
+<mat-dialog-content>
+  <div class="settings-layout">
+    <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+      @for (section of sections; track section.key) {
+        <button
+          class="settings-nav-item"
+          role="tab"
+          [attr.aria-selected]="activeSection() === section.key"
+          [class.active]="activeSection() === section.key"
+          (click)="activeSection.set(section.key)"
+        >
+          <mat-icon>{{ section.icon }}</mat-icon>
+          <span>{{ section.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="settings-content" role="tabpanel">
+      @switch (activeSection()) {
+        @case ('provider') {
+          <section>
+            <h3>Provider</h3>
+            <p class="section-description">Configure your AI provider API keys.</p>
+            <div class="setting-group provider-keys">
+              @for (entry of providerKeys(); track entry.provider) {
+                <div class="provider-key-row">
+                  <mat-form-field appearance="outline">
+                    <mat-label>{{ entry.provider }} API Key</mat-label>
+                    <input
+                      matInput
+                      [value]="entry.apiKey"
+                      (change)="onApiKeyChange(entry.provider, $any($event.target).value)"
+                      autocomplete="off"
+                    />
+                  </mat-form-field>
+                  <a
+                    class="provider-link"
+                    [href]="providerKeyUrls[entry.provider]"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'Get ' + entry.provider + ' API key'"
+                    matTooltip="Get API key"
+                  >
+                    <mat-icon>open_in_new</mat-icon>
+                  </a>
+                </div>
+              }
+            </div>
+          </section>
+        }
+        @case ('appearance') {
+          <section>
+            <h3>Appearance</h3>
+            <p class="section-description">Choose your preferred color theme.</p>
+            <div class="setting-group">
+              <label class="theme-label" id="theme-toggle-label">Theme</label>
+              <mat-button-toggle-group
+                [value]="themeService.mode()"
+                (change)="onThemeChange($event.value)"
+                aria-labelledby="theme-toggle-label"
+                hideSingleSelectionIndicator
+              >
+                <mat-button-toggle value="light">
+                  <mat-icon>light_mode</mat-icon>
+                  Light
+                </mat-button-toggle>
+                <mat-button-toggle value="dark">
+                  <mat-icon>dark_mode</mat-icon>
+                  Dark
+                </mat-button-toggle>
+                <mat-button-toggle value="system">
+                  <mat-icon>settings_brightness</mat-icon>
+                  System
+                </mat-button-toggle>
+              </mat-button-toggle-group>
+            </div>
+          </section>
+        }
+        @case ('instructions') {
+          <section>
+            <h3>Instructions</h3>
+            <p class="section-description">
+              Manage instruction prompts for image & video generation.
+            </p>
+            <div class="setting-group">
+              @if (editingPrompt(); as editing) {
+                <div class="instruction-edit">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Name</mat-label>
+                    <input
+                      matInput
+                      [value]="editing.name"
+                      (input)="onEditFieldChange('name', $any($event.target).value)"
+                    />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Type</mat-label>
+                    <mat-select
+                      [value]="editing.type"
+                      (valueChange)="onEditFieldChange('type', $event)"
+                    >
+                      @for (type of promptTypes; track type) {
+                        <mat-option [value]="type">{{ promptTypeLabels[type] }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Prompt</mat-label>
+                    <textarea
+                      matInput
+                      rows="6"
+                      [value]="editing.prompt"
+                      (input)="onEditFieldChange('prompt', $any($event.target).value)"
+                    ></textarea>
+                  </mat-form-field>
+                  <div class="instruction-edit-actions">
+                    <button mat-button (click)="cancelEdit()">Cancel</button>
+                    <button mat-button (click)="saveInstruction()">Save</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="instruction-list">
+                  @for (prompt of instructionPrompts(); track prompt.id) {
+                    <div class="instruction-item">
+                      <div class="instruction-info">
+                        <span class="instruction-name">{{ prompt.name }}</span>
+                        <span class="instruction-type">{{ promptTypeLabels[prompt.type] }}</span>
+                      </div>
+                      <div class="instruction-actions">
+                        <button
+                          mat-icon-button
+                          matTooltip="Edit"
+                          (click)="editInstruction(prompt)"
+                          aria-label="Edit instruction"
+                        >
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button
+                          mat-icon-button
+                          matTooltip="Delete"
+                          (click)="deleteInstruction(prompt.id)"
+                          aria-label="Delete instruction"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+                <button mat-button (click)="addInstruction()">
+                  <mat-icon>add</mat-icon>
+                  Add instruction
+                </button>
+              }
+            </div>
+          </section>
+        }
+        @case ('examples') {
+          <section>
+            <h3>Prompts</h3>
+            <p class="section-description">Manage example prompts shown</p>
+            <div class="setting-group">
+              @if (editingExample(); as editing) {
+                <div class="instruction-edit">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Title</mat-label>
+                    <input
+                      matInput
+                      [value]="editing.title"
+                      (input)="onExampleFieldChange('title', $any($event.target).value)"
+                    />
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Type</mat-label>
+                    <mat-select
+                      [value]="editing.type"
+                      (valueChange)="onExampleFieldChange('type', $event)"
+                    >
+                      @for (type of promptTypes; track type) {
+                        <mat-option [value]="type">{{ promptTypeLabels[type] }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Prompt</mat-label>
+                    <textarea
+                      matInput
+                      rows="6"
+                      [value]="editing.prompt"
+                      (input)="onExampleFieldChange('prompt', $any($event.target).value)"
+                    ></textarea>
+                  </mat-form-field>
+                  <div class="instruction-edit-actions">
+                    <button mat-button (click)="cancelExampleEdit()">Cancel</button>
+                    <button mat-button (click)="saveExample()">Save</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="instruction-list">
+                  @for (example of examplePrompts(); track example.id) {
+                    <div class="instruction-item">
+                      <div class="instruction-info">
+                        <span class="instruction-name">{{ example.title }}</span>
+                        <span class="instruction-type">{{ promptTypeLabels[example.type] }}</span>
+                      </div>
+                      <div class="instruction-actions">
+                        <button
+                          mat-icon-button
+                          matTooltip="Edit"
+                          (click)="editExample(example)"
+                          aria-label="Edit example"
+                        >
+                          <mat-icon>edit</mat-icon>
+                        </button>
+                        <button
+                          mat-icon-button
+                          matTooltip="Delete"
+                          (click)="deleteExample(example.id)"
+                          aria-label="Delete example"
+                        >
+                          <mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+                <button mat-button (click)="addExample()">
+                  <mat-icon>add</mat-icon>
+                  Add example
+                </button>
+              }
+            </div>
+          </section>
+        }
+        @case ('import-export') {
+          <section>
+            <h3>Import / Export</h3>
+            <p class="section-description">Back up or restore your data.</p>
+            <div class="setting-group">
+              <p class="placeholder">Coming soon</p>
+            </div>
+          </section>
+        }
+      }
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>
