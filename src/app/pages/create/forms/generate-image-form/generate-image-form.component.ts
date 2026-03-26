@@ -152,7 +152,10 @@ export class GenerateImageFormComponent {
 
   async onGenerateClicked() {
     const { prompt, model, instruction } = this.generateImageModel();
-    if (!prompt.trim() || !model) return;
+    if (!prompt.trim() || !model) {
+      this.messageService.showError('Choose a model and enter a prompt to generate an image.');
+      return;
+    }
 
     this.loading.set(true);
     this.result.set(null);

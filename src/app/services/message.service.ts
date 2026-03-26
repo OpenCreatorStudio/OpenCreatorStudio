@@ -25,6 +25,8 @@ export class MessageService {
       message = `${error.providerName} Error: ${error.userMessage}`;
     } else if (error instanceof Error) {
       message = error.message;
+    } else if (typeof error === 'string') {
+      message = error;
     } else {
       message = 'Generation failed';
     }
