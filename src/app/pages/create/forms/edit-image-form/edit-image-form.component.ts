@@ -112,7 +112,7 @@ export class EditImageFormComponent {
   readonly currentImageUrl = signal<string>('');
 
   /** Whether to edit from original (true) or current (false) */
-  readonly editOriginalImage = signal(false);
+  readonly editOriginalImage = signal(true);
 
   readonly isImageExpanded = signal(true);
 
