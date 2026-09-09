@@ -1,4 +1,37 @@
 mat-form-field {
-  margin-bottom: 16px;
+  margin-bottom: 4px;
   width: 100%;
+}
+
+.prompt-preview {
+  margin: 0 0 16px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}
+
+.prompt-preview p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.prompt-preview p.prompt-preview-expanded {
+  display: block;
+}
+
+.prompt-preview-toggle {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mat-sys-primary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.prompt-preview-toggle:hover {
+  text-decoration: underline;
 }

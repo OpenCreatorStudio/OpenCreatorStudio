@@ -10,3 +10,22 @@
     </mat-option>
   </mat-select>
 </mat-form-field>
+
+@if (selectedInstruction(); as selectedInstruction) {
+  <div class="prompt-preview">
+    <p
+      [class.prompt-preview-expanded]="promptPreviewExpanded()"
+      [textContent]="selectedInstruction.prompt"
+    ></p>
+    @if (hasLongPromptPreview()) {
+      <button
+        type="button"
+        class="prompt-preview-toggle"
+        [attr.aria-expanded]="promptPreviewExpanded()"
+        (click)="togglePromptPreview()"
+      >
+        {{ promptPreviewExpanded() ? 'Show less' : 'Show more' }}
+      </button>
+    }
+  </div>
+}

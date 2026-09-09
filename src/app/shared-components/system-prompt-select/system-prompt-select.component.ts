@@ -44,6 +44,13 @@ export class SystemPromptSelectComponent {
   });
 
   readonly selectedId = signal<string | undefined>(undefined);
+  readonly promptPreviewExpanded = signal(false);
+  readonly selectedInstruction = computed(() =>
+    this.instructions().find((instruction) => instruction.id === this.selectedId()),
+  );
+  readonly hasLongPromptPreview = computed(
+    () => (this.selectedInstruction()?.prompt.length ?? 0) > 180,
+  );
 
   constructor() {
     effect(() => {
@@ -73,10 +80,15 @@ export class SystemPromptSelectComponent {
 
   onSelectionChange(id: string): void {
     this.selectedId.set(id);
+    this.promptPreviewExpanded.set(false);
     const instruction = this.instructions().find((i) => i.id === id);
     if (instruction) {
       this.instructionSelected.emit(instruction);
     }
+  }
+
+  togglePromptPreview(): void {
+    this.promptPreviewExpanded.update((expanded) => !expanded);
   }
 
   openInstructionSettings(): void {
