@@ -8,6 +8,7 @@ import {
 import { GrokVideoService } from './grok-video.service';
 import { GoogleVideoService } from './google-video.service';
 import { OpenAiVideoService } from './openai-video.service';
+import { OpenRouterVideoService } from './openrouter-video.service';
 import { VideoGenerationProvider } from './video-generation-provider';
 import { ProviderName } from '../image-generation/image-generation.models';
 
@@ -24,6 +25,7 @@ export class VideoModelRouterService {
   private readonly providers: Record<string, VideoGenerationProvider> = {
     Google: inject(GoogleVideoService),
     OpenAI: inject(OpenAiVideoService),
+    OpenRouter: inject(OpenRouterVideoService),
     Grok: inject(GrokVideoService),
   };
 
