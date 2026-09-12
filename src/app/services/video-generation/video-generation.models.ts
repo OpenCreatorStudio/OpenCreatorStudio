@@ -52,6 +52,7 @@ export const VIDEO_MODEL_PROVIDERS: VideoModelProvider[] = [
     models: [
       { name: 'Veo 3.1', value: 'veo-3.1-generate-preview' },
       { name: 'Veo 3.1 Fast', value: 'veo-3.1-fast-generate-preview' },
+      { name: 'Gemini Omni Flash', value: 'gemini-omni-1.1-flash' },
     ],
   },
   {
